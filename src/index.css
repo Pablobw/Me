@@ -859,6 +859,59 @@ body {
   }
 }
 
+.avatar-head {
+  transform-origin: 32px 50px;
+  animation: avatar-sway 7s ease-in-out infinite;
+  transition: transform 0.3s ease;
+}
+
+.avatar-eyes {
+  transform-origin: 32px 30.6px;
+  animation: avatar-blink 4.8s infinite;
+}
+
+.avatar-brows,
+.avatar-mouth {
+  transition: transform 0.25s ease;
+  transform-origin: 32px 42px;
+}
+
+a:hover .avatar-brows {
+  transform: translateY(-1.4px);
+}
+
+a:hover .avatar-mouth {
+  transform: scale(1.35, 1.6);
+}
+
+a:hover .avatar-head {
+  animation-play-state: paused;
+}
+
+@keyframes avatar-sway {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  30% {
+    transform: rotate(-3deg);
+  }
+  65% {
+    transform: rotate(2.5deg);
+  }
+}
+
+@keyframes avatar-blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  95% {
+    transform: scaleY(0.1);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

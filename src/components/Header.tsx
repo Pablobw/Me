@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { useI18n } from '../i18n';
+import Avatar from './Avatar';
 import CvDownload from './CvDownload';
 import LanguageSwitcher from './LanguageSwitcher';
 
@@ -31,7 +32,7 @@ export default function Header() {
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between px-5 md:px-8">
         <a href="#inicio" className="flex items-center gap-2.5 font-display text-base font-semibold tracking-tight text-paper">
-          <span className="grid h-8 w-8 place-items-center rounded-lg bg-paper text-xs font-bold text-ink">PB</span>
+          <Avatar />
           <span className="hidden leading-tight sm:block">
             Pablo Barrera
             <span className="block font-sans text-[11px] font-normal text-paper/45">{t.profile.role}</span>

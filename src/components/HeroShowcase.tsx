@@ -1,4 +1,9 @@
+import { useI18n } from '../i18n';
+
 export default function HeroShowcase() {
+  const { t } = useI18n();
+  const s = t.screens.hero;
+  const consulta = t.screens.consulta;
   return (
     <div className="relative mx-auto h-[460px] w-full max-w-[520px]" aria-hidden>
       <div className="absolute -inset-10 bg-[radial-gradient(closest-side,rgba(142,224,208,0.12),transparent)]" />
@@ -11,13 +16,13 @@ export default function HeroShowcase() {
           <span className="ml-2 rounded-md bg-black/[0.04] px-2 py-0.5 text-[10px] text-black/40">app.geldflus.com</span>
         </div>
         <div className="p-3">
-          <p className="text-[10px] font-semibold text-[#0f6e6b]">Lunes 7 de diciembre</p>
-          <p className="font-display text-base font-semibold">Resumen de cobranza</p>
+          <p className="text-[10px] font-semibold text-[#0f6e6b]">{s.date}</p>
+          <p className="font-display text-base font-semibold">{s.title}</p>
           <div className="mt-2 grid grid-cols-3 gap-2">
             {[
-              ['Cobrado', '$4.2M'],
-              ['A tiempo', '81%'],
-              ['Por vencer', '18'],
+              [s.kpis[0], '$4.2M'],
+              [s.kpis[1], '81%'],
+              [s.kpis[2], '18'],
             ].map(([l, v]) => (
               <div key={l} className="rounded-lg bg-white p-2 shadow-sm">
                 <p className="text-[9px] text-black/40">{l}</p>
@@ -41,7 +46,7 @@ export default function HeroShowcase() {
         <div className="flex items-center gap-2">
           <span className="grid h-7 w-7 place-items-center rounded-full bg-[#25D366] text-[11px] font-bold text-white">✓</span>
           <div>
-            <p className="text-[11px] font-semibold">Pago recibido</p>
+            <p className="text-[11px] font-semibold">{s.received}</p>
             <p className="text-[10px] text-black/45">Almacén Los Aromos · Khipu</p>
           </div>
         </div>
@@ -49,12 +54,12 @@ export default function HeroShowcase() {
       </div>
 
       <div className="float-c absolute bottom-6 left-6 w-[230px] rounded-2xl border border-black/10 bg-white p-3 text-[#1c1814] shadow-[0_24px_60px_rgba(0,0,0,0.5)]">
-        <p className="text-[10px] font-semibold text-blue-600">ConsultaCheck · conciliación</p>
+        <p className="text-[10px] font-semibold text-blue-600">{s.reconciliation}</p>
         <div className="mt-2 space-y-1.5 text-[11px]">
           {[
-            ['M. Soto', 'Pagado', 'bg-emerald-100 text-emerald-700'],
-            ['A. Rivas', 'No pagado', 'bg-red-100 text-red-700'],
-            ['P. Díaz', 'Pagado', 'bg-emerald-100 text-emerald-700'],
+            ['M. Soto', consulta.paid, 'bg-emerald-100 text-emerald-700'],
+            ['A. Rivas', consulta.unpaid, 'bg-red-100 text-red-700'],
+            ['P. Díaz', consulta.paid, 'bg-emerald-100 text-emerald-700'],
           ].map(([n, s, c]) => (
             <div key={n} className="flex items-center justify-between">
               <span>{n}</span>
@@ -65,8 +70,8 @@ export default function HeroShowcase() {
       </div>
 
       <div className="float-b absolute bottom-16 right-4 rounded-2xl border border-black/10 bg-white px-3 py-2 text-[#1c1814] shadow-[0_24px_60px_rgba(0,0,0,0.5)]">
-        <p className="text-[10px] font-semibold text-[#ea580c]">Cookly · puedes cocinar</p>
-        <p className="text-[12px] font-medium">🍝 Pasta al huevo · 4/4</p>
+        <p className="text-[10px] font-semibold text-[#ea580c]">{s.cookly}</p>
+        <p className="text-[12px] font-medium">🍝 {t.screens.cookly.recipes[0][0]} · 4/4</p>
       </div>
     </div>
   );
