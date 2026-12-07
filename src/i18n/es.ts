@@ -1,0 +1,266 @@
+const es = {
+  meta: {
+    title: 'Pablo Barrera · Full-Stack Developer',
+    description:
+      'Pablo Barrera, Full-Stack Developer e Ingeniero Civil Informático. Experiencia en integraciones empresariales, Node.js, Go, React y productos SaaS propios. Chile, remoto o híbrido.',
+  },
+  nav: {
+    experience: 'Experiencia',
+    projects: 'Proyectos',
+    stack: 'Stack',
+    contact: 'Contacto',
+    openMenu: 'Abrir menú',
+    closeMenu: 'Cerrar menú',
+    language: 'Idioma',
+  },
+  cv: {
+    short: 'CV',
+    download: 'Descargar CV',
+    choose: 'Elige el idioma',
+  },
+  profile: {
+    role: 'Full-Stack Developer',
+    title: 'Ingeniero Civil Informático',
+    location: 'Chile',
+    summary:
+      'Hago software de principio a fin: desde la idea hasta que está funcionando. Llevo 3+ años conectando sistemas de empresas, hoy lidero 3 proyectos y además creo mis propios productos.',
+    facts: [
+      { label: 'Actualmente', value: 'Jefe de Proyectos · Crossover Consulting' },
+      { label: 'Modalidad', value: 'Remoto · Híbrido en Santiago · Empresas extranjeras' },
+      { label: 'Inglés', value: 'Intermedio alto (B2)' },
+      { label: 'Formación', value: 'Ing. Civil Informática · U. Católica del Maule' },
+    ],
+    stats: [
+      { value: '3+', label: 'años de experiencia' },
+      { value: '10+', label: 'integraciones en producción' },
+      { value: '3', label: 'proyectos liderados en paralelo' },
+    ],
+  },
+  hero: {
+    badge: 'Abierto a oportunidades · Remoto o híbrido',
+    lead: 'Construyo sistemas que',
+    verbs: ['cobran', 'integran', 'concilian', 'reservan', 'organizan'],
+    seeProjects: 'Ver proyectos',
+  },
+  experience: {
+    label: 'Experiencia',
+    title: 'De programar a liderar equipos.',
+    lead: 'Empecé conectando sistemas de empresas. Hoy dirijo proyectos completos y sigo programando.',
+    jobs: [
+      {
+        company: 'Crossover Consulting',
+        place: 'Santiago, Chile',
+        summary: 'Consultora que conecta sistemas, datos e IA para otras empresas.',
+        tags: ['Node.js', 'NestJS', 'REST / SOAP', 'MySQL', 'MongoDB', 'OpenAI', 'Scrum'],
+        roles: [
+          {
+            title: 'Jefe de Proyectos',
+            period: 'Abr 2025 — Hoy',
+            highlights: [
+              'Lidero 3 proyectos al mismo tiempo: unificar datos de empresas, un gestor de documentos con IA y un proyecto de analítica.',
+              'Convierto lo que pide el cliente en tareas claras y planos para el equipo.',
+              'Respondo cuando algo falla en producción y controlo los cambios de alcance.',
+            ],
+          },
+          {
+            title: 'Desarrollador Full Stack',
+            period: 'Ago 2024 — Abr 2025',
+            highlights: [
+              'Conecté más de 10 sistemas de empresas para que compartan datos solos (APIs REST y SOAP).',
+              'Programé el backend con Node.js, MySQL y MongoDB, y también las pantallas web.',
+              'Ordené las bases de datos y aceleré las consultas para que todo funcione estable.',
+            ],
+          },
+        ],
+      },
+      {
+        company: 'GUCA',
+        place: 'Talca, Chile',
+        summary: 'Cronometraje para competencias deportivas.',
+        tags: ['PHP', 'MySQL', 'JavaScript'],
+        roles: [
+          {
+            title: 'Desarrollador Front-End Líder',
+            period: 'Feb 2023 — Jul 2024',
+            highlights: [
+              'Lideré la web que cronometra competencias deportivas y muestra los resultados en vivo.',
+              'Cuidé que los tiempos y resultados guardados fueran exactos.',
+            ],
+          },
+        ],
+      },
+    ],
+  },
+  education: {
+    degree: 'Ingeniería Civil Informática',
+    school: 'Universidad Católica del Maule · Talca, Chile',
+    curriculum: 'Malla curricular (PDF)',
+    competenciesLabel: 'Competencias que entrega la universidad',
+    competencies: [
+      {
+        id: 'ethics',
+        title: 'Ética y responsabilidad social',
+        desc: 'Actuar según mis valores, respetar los derechos humanos y aportar a la comunidad.',
+      },
+      {
+        id: 'research',
+        title: 'Investigación científica',
+        desc: 'Investigar para generar conocimiento útil, tanto científico como aplicado.',
+      },
+      {
+        id: 'region',
+        title: 'Identidad regional',
+        desc: 'Conectar la universidad con la comunidad y la región donde está.',
+      },
+      {
+        id: 'communication',
+        title: 'Comunicación efectiva',
+        desc: 'Explicar ideas con claridad en español y en inglés, usando herramientas digitales.',
+      },
+    ],
+  },
+  projects: {
+    label: 'Proyectos propios',
+    title: 'Cosas que construí, explicadas simple.',
+    lead: 'Cada pantalla es una simulación del producto real: mira cómo funciona paso a paso.',
+    moreLabel: 'Más proyectos',
+    moreTitle: 'Otros sistemas.',
+    problem: 'El problema',
+    how: 'Cómo funciona',
+    live: 'Ver en vivo',
+    open: 'Abrir',
+    items: {
+      geldflus: {
+        kicker: 'Cobranza',
+        status: 'En producción',
+        role: 'Lo hice completo: idea, backend, frontend y servidores',
+        what: 'Cobra a tus clientes sin tener que perseguirlos.',
+        problem: 'Las empresas que venden a plazo pierden plata porque se olvidan de cobrar o el cliente se atrasa.',
+        steps: [
+          'Anotas al cliente, el monto y la fecha de pago.',
+          'GeldFlus le avisa solo por WhatsApp y correo.',
+          'El cliente paga con un link y tú lo ves al instante.',
+        ],
+      },
+      faro: {
+        kicker: 'Restaurantes · IA',
+        status: 'MVP en desarrollo',
+        role: 'Proyecto propio: arquitectura y primera versión',
+        what: 'El resumen del día para el gerente de un restaurante.',
+        problem: 'Ventas, turnos y costos están en sistemas distintos y nadie alcanza a mirarlos juntos.',
+        steps: [
+          'Junta las ventas, los turnos y los costos del día.',
+          'La IA escribe un resumen que se lee en 2 minutos.',
+          'El gerente ve las alertas y reparte las tareas.',
+        ],
+      },
+      cookly: {
+        kicker: 'Cocina',
+        status: 'Proyecto personal',
+        role: 'Full-stack: API, web y app móvil',
+        what: 'Recetas con lo que ya tienes en tu cocina.',
+        problem: 'Las recetas piden cosas que no tienes y lo que compras se termina venciendo.',
+        steps: [
+          'Anotas lo que tienes en la despensa y el refri.',
+          'Te muestra recetas que puedes hacer hoy.',
+          'Lo que falta pasa solo a tu lista de compras.',
+        ],
+      },
+      consultacheck: {
+        kicker: 'Salud',
+        status: 'Proyecto propio',
+        role: 'Full-stack: lector de PDFs, cruce de datos y panel',
+        what: 'Revisa qué consultas médicas te pagaron y cuáles no.',
+        problem: 'Las isapres pagan con PDFs largos y las consultas sin pagar pasan desapercibidas.',
+        steps: [
+          'Subes el PDF que manda la isapre.',
+          'El sistema lo cruza con las consultas atendidas.',
+          'Ves en verde lo pagado y en rojo lo que falta.',
+        ],
+      },
+      borderio: {
+        kicker: 'Reservas',
+        status: 'Proyecto personal',
+        role: 'Full-stack',
+        what: 'Reserva y paga una cancha sin llamar por WhatsApp.',
+        problem: 'Los complejos deportivos anotan las reservas en un cuaderno.',
+        steps: ['Eliges día y hora libre.', 'Pagas al reservar.', 'El complejo ve su agenda al día.'],
+      },
+      sobrecarga: {
+        kicker: 'Sitio web',
+        status: 'Proyecto finalizado',
+        role: 'Diseño y desarrollo',
+        what: 'La web oficial de una banda de rock de Santiago.',
+        problem: 'La banda no tenía un lugar propio para mostrar fechas y música.',
+        steps: ['Próximos shows.', 'Música y videos.', 'Galería y contacto.'],
+      },
+      famsplit: {
+        kicker: 'Finanzas',
+        status: 'Proyecto personal',
+        role: 'Full-stack',
+        what: 'Reparte los gastos de la casa de forma justa.',
+        problem: 'Dividir todo en partes iguales no es justo si unos ganan más que otros.',
+        steps: ['Anotas cada gasto.', 'Se reparte según lo que gana cada uno.', 'Ves quién le debe a quién.'],
+      },
+      menscloset: {
+        kicker: 'App móvil',
+        status: 'Prototipo',
+        role: 'Diseño del flujo y app',
+        what: 'Compra y vende ropa usada de hombre desde el celular.',
+        problem: 'Las apps de segunda mano se sienten desordenadas.',
+        steps: ['Le sacas foto a la prenda.', 'La publicas en segundos.', 'Otros la guardan o la compran.'],
+      },
+      betsafe: {
+        kicker: 'Datos',
+        status: 'Proyecto personal',
+        role: 'Modelo estadístico, API y panel',
+        what: 'Calcula probabilidades de partidos y las compara con las apuestas.',
+        problem: 'Sin datos, apostar es pura intuición.',
+        steps: ['Calcula la probabilidad de cada resultado.', 'La compara con la cuota.', 'Marca dónde hay ventaja.'],
+      },
+    },
+  },
+  stack: {
+    label: 'Habilidades',
+    title: 'Con qué trabajo.',
+    lead: 'Ordenado por área. Arriba lo que uso todos los días; abajo, lo que también manejo.',
+    daily: 'Mi día a día',
+    also: 'También',
+    groups: {
+      front: { category: 'Frontend', desc: 'Las pantallas que usa la gente, en web y celular.' },
+      back: { category: 'Backend', desc: 'Los servidores y APIs que hacen el trabajo detrás.' },
+      data: { category: 'Bases de datos', desc: 'Dónde se guarda la información y cómo se consulta rápido.' },
+      integrations: { category: 'Integraciones y pagos', desc: 'Conectar sistemas distintos para que compartan datos.' },
+      ai: { category: 'Inteligencia artificial', desc: 'Resúmenes, chatbots y documentos que se leen solos.' },
+      team: { category: 'Herramientas y equipo', desc: 'Cómo entrego: ordenado, con control de cambios y en equipo.' },
+    },
+    tech: {
+      dataHarmonization: 'Homologación de datos',
+      clientWork: 'Trabajo con clientes',
+    },
+    layers: {
+      builtWith: 'Hecho con',
+      web: 'Pantalla web',
+      mobile: 'App móvil',
+      server: 'Servidor',
+      db: 'Base de datos',
+      ai: 'Inteligencia artificial',
+      payments: 'Pagos y mensajes',
+      other: 'Otros',
+      redis: 'Redis (caché)',
+    },
+  },
+  contact: {
+    badge: 'Abierto a oportunidades',
+    titleA: '¿Buscas un full-stack',
+    titleB: 'que también lidere?',
+    lead: 'Remoto, híbrido en Santiago o con equipos en el extranjero. Respondo en menos de 48 horas.',
+    write: 'Escribirme',
+    copied: 'Correo copiado',
+    subject: 'Contacto desde tu portafolio',
+    body: 'Hola Pablo,\n\nTe escribo por...',
+  },
+};
+
+export type Dict = typeof es;
+export default es;

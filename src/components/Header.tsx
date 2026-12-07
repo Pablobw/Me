@@ -1,97 +1,75 @@
-import React, { useState, useEffect } from 'react';
-import { Menu, X, Moon, Sun } from 'lucide-react';
-import ThemeToggle from './ThemeToggle';
+import { useEffect, useState } from 'react';
+import { Menu, X } from 'lucide-react';
+import { useI18n } from '../i18n';
+import CvDownload from './CvDownload';
+import LanguageSwitcher from './LanguageSwitcher';
 
-interface HeaderProps {
-  isDarkMode: boolean;
-  toggleDarkMode: () => void;
-}
+export default function Header() {
+  const { t } = useI18n();
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
-const Header: React.FC<HeaderProps> = ({ isDarkMode, toggleDarkMode }) => {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 10);
-    };
-
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  const toggleMenu = () => {
-    setIsMenuOpen(!isMenuOpen);
-  };
-
-  const navLinks = [
-    { name: 'Inicio', href: '#home' },
-    { name: 'Servicios', href: '#services' },
-    { name: 'Tecnologías', href: '#technologies' },
-    { name: 'Contacto', href: '#contact' },
+  const links = [
+    { name: t.nav.experience, href: '#experiencia' },
+    { name: t.nav.projects, href: '#trabajo' },
+    { name: t.nav.stack, href: '#stack' },
+    { name: t.nav.contact, href: '#contacto' },
   ];
 
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
   return (
-    <header 
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled 
-          ? 'bg-white/90 dark:bg-gray-900/90 backdrop-blur-sm shadow-md py-2' 
-          : 'bg-transparent py-4'
+    <header
+      className={`fixed top-0 left-0 right-0 z-40 transition-colors duration-200 ${
+        scrolled ? 'border-b border-paper/10 bg-ink/95 py-3' : 'py-5'
       }`}
     >
-      <div className="container mx-auto px-4 md:px-6">
-        <div className="flex items-center justify-between">
-          <a href="#home" className="text-2xl font-bold text-blue-900 dark:text-blue-400 transition-colors">
-            Pablo<span className="text-teal-600 dark:text-teal-400">Barrera</span>
-          </a>
-
-          {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-8">
-            {navLinks.map((link) => (
-              <a
-                key={link.name}
-                href={link.href}
-                className="text-gray-700 hover:text-blue-700 dark:text-gray-300 dark:hover:text-blue-400 font-medium transition-colors"
-              >
-                {link.name}
-              </a>
-            ))}
-            <ThemeToggle isDarkMode={isDarkMode} toggleDarkMode={toggleDarkMode} />
-          </nav>
-
-          {/* Mobile Menu Button */}
-          <div className="flex items-center md:hidden">
-            <ThemeToggle isDarkMode={isDarkMode} toggleDarkMode={toggleDarkMode} />
-            <button
-              onClick={toggleMenu}
-              className="ml-4 text-gray-700 dark:text-gray-300 hover:text-blue-700 dark:hover:text-blue-400"
-              aria-label="Toggle menu"
-            >
-              {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
-            </button>
-          </div>
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-5 md:px-8">
+        <a href="#inicio" className="flex items-center gap-2.5 font-display text-base font-semibold tracking-tight text-paper">
+          <span className="grid h-8 w-8 place-items-center rounded-lg bg-paper text-xs font-bold text-ink">PB</span>
+          <span className="hidden leading-tight sm:block">
+            Pablo Barrera
+            <span className="block font-sans text-[11px] font-normal text-paper/45">{t.profile.role}</span>
+          </span>
+        </a>
+        <nav className="hidden items-center gap-6 md:flex">
+          {links.map((link) => (
+            <a key={link.href} href={link.href} className="text-sm font-medium text-paper/65 transition-colors hover:text-paper">
+              {link.name}
+            </a>
+          ))}
+          <LanguageSwitcher />
+          <CvDownload variant="header" />
+        </nav>
+        <div className="flex items-center gap-3 md:hidden">
+          <LanguageSwitcher />
+          <button
+            type="button"
+            className="text-paper"
+            onClick={() => setOpen((v) => !v)}
+            aria-label={open ? t.nav.closeMenu : t.nav.openMenu}
+          >
+            {open ? <X size={22} /> : <Menu size={22} />}
+          </button>
         </div>
       </div>
-
-      {/* Mobile Navigation */}
-      {isMenuOpen && (
-        <nav className="md:hidden bg-white dark:bg-gray-900 py-4 px-6 shadow-lg">
-          <div className="flex flex-col space-y-4">
-            {navLinks.map((link) => (
-              <a
-                key={link.name}
-                href={link.href}
-                className="text-gray-700 hover:text-blue-700 dark:text-gray-300 dark:hover:text-blue-400 font-medium transition-colors"
-                onClick={() => setIsMenuOpen(false)}
-              >
+      {open && (
+        <nav className="mx-5 mt-4 rounded-2xl border border-paper/10 bg-ink p-6 md:hidden">
+          <div className="flex flex-col gap-4">
+            {links.map((link) => (
+              <a key={link.href} href={link.href} className="text-lg text-paper" onClick={() => setOpen(false)}>
                 {link.name}
               </a>
             ))}
+            <CvDownload variant="menu" />
           </div>
         </nav>
       )}
     </header>
   );
-};
-
-export default Header;
+}
