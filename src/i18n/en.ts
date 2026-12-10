@@ -291,7 +291,7 @@ const en: Dict = {
     },
     faro: {
       branch: 'Providencia branch · 8:12 AM',
-      greeting: 'Good morning, Camila',
+      greeting: 'Good morning, Valentina',
       sources: ['Sales', 'Shifts', 'Costs'],
       kpis: [
         ['Sales today', '▲ 6%'],

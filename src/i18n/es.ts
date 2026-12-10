@@ -289,7 +289,7 @@ const es = {
     },
     faro: {
       branch: 'Sucursal Providencia · 08:12',
-      greeting: 'Buenos días, Camila',
+      greeting: 'Buenos días, Valentina',
       sources: ['Ventas', 'Turnos', 'Costos'],
       kpis: [
         ['Ventas hoy', '▲ 6%'],

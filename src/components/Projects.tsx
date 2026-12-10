@@ -154,7 +154,7 @@ function SmallProject({ project, index, total, wide }: { project: Project; index
 export default function Projects() {
   const { t } = useI18n();
   return (
-    <section id="trabajo" className="relative scroll-mt-0 py-28">
+    <section id="trabajo" className="relative scroll-mt-0 py-16 md:py-28">
       <div className="mx-auto max-w-6xl px-5 md:px-8">
         <SectionHeading
           index="02"
@@ -162,13 +162,13 @@ export default function Projects() {
           title={t.projects.title}
           lead={t.projects.lead}
         />
-        <div className="mt-20 flex flex-col gap-36">
+        <div className="mt-12 flex flex-col gap-16 md:mt-20 md:gap-36">
           {featuredProjects.map((project, index) => (
             <FeaturedProject key={project.id} project={project} index={index} />
           ))}
         </div>
 
-        <div className="mt-40">
+        <div className="mt-16 md:mt-40">
           <SectionHeading index="03" label={t.projects.moreLabel} title={t.projects.moreTitle} />
           <div className="mt-14 grid gap-6 lg:grid-cols-2">
             {moreProjects.map((project, index) => (

@@ -15,7 +15,7 @@ export default function Experience() {
   const edu = t.education;
 
   return (
-    <section id="experiencia" className="relative scroll-mt-0 py-28">
+    <section id="experiencia" className="relative scroll-mt-0 py-16 md:py-28">
       <div className="mx-auto max-w-6xl px-5 md:px-8">
         <SectionHeading
           index="01"

@@ -36,6 +36,7 @@ export default function App() {
 
   useEffect(() => {
     if (reducedMotion || !('IntersectionObserver' in window)) return;
+    if (window.matchMedia('(max-width: 767px), (pointer: coarse)').matches) return;
     const scopes = document.querySelectorAll<HTMLElement>('.anim-scope');
     const observer = new IntersectionObserver(
       (entries) => {
@@ -88,6 +89,8 @@ export default function App() {
 
   useEffect(() => {
     if (reducedMotion) return;
+    const smooth = window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 768px)').matches;
+    if (!smooth) return;
 
     const lenis = new Lenis({
       duration: 0.55,

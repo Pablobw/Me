@@ -2,7 +2,6 @@ import type { ReactNode } from 'react';
 import {
   Bell,
   Calendar,
-  Camera,
   Check,
   ChefHat,
   FileText,
@@ -486,27 +485,28 @@ function FamSplitScreen() {
 
 function MensClosetScreen() {
   const s = useI18n().t.screens.menscloset;
+  const shots = [
+    { name: s.products[0], price: '$28.000', src: '/menscloset/chaqueta-denim.jpg' },
+    { name: s.products[1], price: '$22.000', src: '/menscloset/camisa-oxford.jpg' },
+    { name: s.products[2], price: '$18.000', src: '/menscloset/pantalon-chino.jpg' },
+    { name: s.products[3], price: '$12.000', src: '/menscloset/polera-basica.jpg' },
+  ];
   return (
     <div className="grid grid-cols-2 items-start gap-3 sm:gap-5">
       <PhoneFrame dark className="max-w-[210px]">
         <div className="px-3 pt-1">
-          <div className="flex items-center justify-between">
-            <p className="font-display text-base font-bold text-[#D4AF37]">MensCloset</p>
-            <span className="text-[9px] text-white/40">{s.count}</span>
+          <div>
+            <p className="font-display text-sm font-bold leading-none text-[#D4AF37]">MensCloset</p>
+            <p className="mt-1 text-[9px] text-white/40">{s.count}</p>
           </div>
           <div className="mt-2 grid grid-cols-2 gap-1.5">
-            {[
-              [s.products[0], 'from-[#7b6150] to-[#4a3a30]', '$28.000'],
-              [s.products[1], 'from-[#2a4d78] to-[#142a45]', '$22.000'],
-              [s.products[2], 'from-[#3a3a3a] to-[#1b1b1b]', '$18.000'],
-              [s.products[3], 'from-[#e7dfd3] to-[#bfb5a7]', '$12.000'],
-            ].map(([n, g, p], i) => (
-              <div key={n} className="relative overflow-hidden rounded-xl bg-white/5">
-                <div className={`h-[78px] bg-gradient-to-br ${g}`} />
+            {shots.map((shot, i) => (
+              <div key={shot.name} className="relative overflow-hidden rounded-xl bg-white/5">
+                <img src={shot.src} alt="" draggable={false} className="pointer-events-none h-24 w-full object-cover" />
                 {i === 0 && <span className="heart-pop absolute right-1.5 top-1.5 text-sm">❤️</span>}
                 <div className="p-1.5">
-                  <p className="text-[9px] leading-tight text-white/85">{n}</p>
-                  <p className="text-[9px] font-semibold text-[#D4AF37]">{p}</p>
+                  <p className="text-[9px] leading-tight text-white/85">{shot.name}</p>
+                  <p className="text-[9px] font-semibold text-[#D4AF37]">{shot.price}</p>
                 </div>
               </div>
             ))}
@@ -517,9 +517,15 @@ function MensClosetScreen() {
       <PhoneFrame dark className="max-w-[210px] sm:mt-10">
         <div className="px-3 pt-1">
           <p className="font-display text-base font-bold">{s.sell}</p>
-          <div className="mt-2 grid h-28 place-items-center rounded-xl border border-dashed border-[#D4AF37]/50 bg-gradient-to-br from-[#7b6150]/40 to-transparent">
-            <span className="flex flex-col items-center gap-1 text-[10px] text-[#D4AF37]">
-              <Camera size={20} /> {s.photo}
+          <div className="relative mt-2 h-28 overflow-hidden rounded-xl">
+            <img
+              src={shots[0].src}
+              alt=""
+              draggable={false}
+              className="pointer-events-none h-full w-full object-cover"
+            />
+            <span className="absolute inset-x-0 bottom-0 bg-black/55 py-1 text-center text-[10px] font-medium text-[#D4AF37]">
+              {s.photo}
             </span>
           </div>
           <div className="mt-2 space-y-1.5 text-[10px]">

@@ -12,7 +12,7 @@ export default function Hero() {
   const names = [...projects.map((p) => p.name), ...projects.map((p) => p.name)];
 
   return (
-    <section id="inicio" className="relative overflow-hidden pt-28 md:pt-32">
+    <section id="inicio" className="scroll-contain relative pt-28 md:pt-32">
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
         <div className="aurora aurora-a -left-40 -top-20 h-[640px] w-[640px]" />
         <div className="aurora aurora-b -right-40 top-10 h-[700px] w-[700px]" />
@@ -83,7 +83,7 @@ export default function Hero() {
       </div>
 
       <div className="relative mt-16 border-y border-paper/10 bg-paper/[0.02] py-5">
-        <div className="overflow-hidden">
+        <div className="scroll-contain">
           <div className="marquee-track gap-12 px-6">
             {names.map((name, i) => (
               <span key={`${name}-${i}`} className="whitespace-nowrap font-display text-lg font-semibold tracking-tight text-paper/30">

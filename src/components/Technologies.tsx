@@ -18,7 +18,7 @@ export default function Technologies() {
   const daily = stacks.flatMap((s) => s.core);
 
   return (
-    <section id="stack" className="relative scroll-mt-0 py-28">
+    <section id="stack" className="relative scroll-mt-0 py-16 md:py-28">
       <div className="mx-auto max-w-6xl px-5 md:px-8">
         <SectionHeading
           index="04"

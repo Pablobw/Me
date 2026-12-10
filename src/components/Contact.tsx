@@ -22,7 +22,7 @@ export default function Contact() {
   };
 
   return (
-    <section id="contacto" className="relative scroll-mt-0 py-28">
+    <section id="contacto" className="relative scroll-mt-0 py-16 md:py-28">
       <div className="mx-auto max-w-6xl px-5 md:px-8">
         <div
           data-reveal
