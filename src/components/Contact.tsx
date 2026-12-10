@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react';
-import { Check, ChevronDown, Copy, Mail } from 'lucide-react';
+import { ChevronDown, Mail } from 'lucide-react';
 import { profile } from '../data/profile';
 import { useI18n } from '../i18n';
 import CvDownload from './CvDownload';
@@ -16,7 +16,6 @@ function WhatsAppIcon({ size = 16 }: { size?: number }) {
 export default function Contact() {
   const { t } = useI18n();
   const { subject, body } = t.contact;
-  const [copied, setCopied] = useState(false);
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const menuId = useId();
@@ -42,16 +41,6 @@ export default function Contact() {
     };
   }, [open]);
 
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(profile.email);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1800);
-    } catch {
-      window.location.href = `mailto:${profile.email}`;
-    }
-  };
-
   return (
     <section id="contacto" className="relative scroll-mt-0 py-16 md:py-28">
       <div className="mx-auto max-w-6xl px-5 md:px-8">
@@ -69,7 +58,7 @@ export default function Contact() {
           <p className="mx-auto mt-6 max-w-lg text-lg text-paper/60">
             {t.contact.lead}
           </p>
-          <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <div className="mt-10 flex justify-center">
             <div
               ref={root}
               className={`w-max min-w-64 overflow-hidden rounded-[1.75rem] bg-paper text-ink transition-shadow duration-500 ${
@@ -131,10 +120,6 @@ export default function Contact() {
                 </div>
               </div>
             </div>
-            <button type="button" onClick={copy} className="btn-ghost gap-2 px-6 py-4">
-              {copied ? <Check size={16} className="text-mint" /> : <Copy size={16} />}
-              {copied ? t.contact.copied : profile.email}
-            </button>
           </div>
           <div className="mt-8 flex flex-wrap items-start justify-center gap-4">
             <CvDownload variant="contact" />

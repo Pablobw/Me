@@ -258,7 +258,6 @@ const en: Dict = {
     titleB: 'who can also lead?',
     lead: 'Remote, hybrid in Santiago, or with teams abroad. I reply within 48 hours.',
     write: 'Message me',
-    copied: 'Email copied',
     whatsapp: 'WhatsApp',
     email: 'Email',
     whatsappHint: 'Opens the chat',
