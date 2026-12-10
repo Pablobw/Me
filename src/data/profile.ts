@@ -1,6 +1,7 @@
 export const profile = {
   name: 'Pablo Barrera Whiteley',
   email: 'pablobarreraw@gmail.com',
+  whatsapp: '56988323252',
   links: {
     linkedin: 'https://www.linkedin.com/in/pablo-barrera-whiteley-5551b6141/',
     github: 'https://github.com/Pablobw',

@@ -970,11 +970,57 @@ a:hover .avatar-head {
   }
 }
 
+.menu-reveal {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.46s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.menu-reveal.is-open {
+  grid-template-rows: 1fr;
+}
+
+.menu-reveal-body {
+  min-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition:
+    opacity 0.32s ease,
+    transform 0.46s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.menu-reveal.is-open .menu-reveal-body {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.08s;
+}
+
+.menu-drop {
+  opacity: 0;
+  transform: translateY(-8px) scale(0.98);
+  transform-origin: top right;
+  transition:
+    opacity 0.22s ease,
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.menu-drop.is-open {
+  opacity: 1;
+  transform: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     animation: none !important;
+  }
+
+  .menu-reveal,
+  .menu-reveal-body,
+  .menu-drop {
+    transition: none;
   }
 
   .until-c {

@@ -493,7 +493,7 @@ function MensClosetScreen() {
   ];
   return (
     <div className="grid grid-cols-2 items-start gap-3 sm:gap-5">
-      <PhoneFrame dark className="max-w-[210px]">
+      <PhoneFrame dark className="min-w-0 max-w-[210px]">
         <div className="px-3 pt-1">
           <div>
             <p className="font-display text-sm font-bold leading-none text-[#D4AF37]">MensCloset</p>
@@ -514,9 +514,9 @@ function MensClosetScreen() {
         </div>
       </PhoneFrame>
 
-      <PhoneFrame dark className="max-w-[210px] sm:mt-10">
+      <PhoneFrame dark className="min-w-0 max-w-[210px] sm:mt-10">
         <div className="px-3 pt-1">
-          <p className="font-display text-base font-bold">{s.sell}</p>
+          <p className="font-display text-xs font-bold leading-tight">{s.sell}</p>
           <div className="relative mt-2 h-28 overflow-hidden rounded-xl">
             <img
               src={shots[0].src}
@@ -530,13 +530,13 @@ function MensClosetScreen() {
           </div>
           <div className="mt-2 space-y-1.5 text-[10px]">
             {[
-              [s.fields[0], s.products[0]],
+              [s.fields[0], shots[0].name],
               [s.fields[1], 'M'],
-              [s.fields[2], '$28.000'],
+              [s.fields[2], shots[0].price],
             ].map(([l, v]) => (
-              <div key={l} className="flex justify-between rounded-lg bg-white/[0.06] px-2.5 py-1.5">
-                <span className="text-white/45">{l}</span>
-                <span>{v}</span>
+              <div key={l} className="min-w-0 rounded-lg bg-white/[0.06] px-2 py-1.5">
+                <p className="text-[8px] uppercase tracking-wide text-white/40">{l}</p>
+                <p className="mt-0.5 break-words font-medium leading-tight">{v}</p>
               </div>
             ))}
           </div>

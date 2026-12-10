@@ -46,7 +46,7 @@ export default function Hero() {
           </p>
           <p className="mt-4 max-w-lg text-base leading-relaxed text-paper/60">{profile.summary}</p>
 
-          <div className="mt-9 flex flex-wrap items-center gap-3">
+          <div className="mt-9 flex flex-wrap items-start gap-3">
             <CvDownload variant="hero" />
             <a href="#trabajo" className="btn-ghost gap-2">
               {t.hero.seeProjects} <ArrowDown size={16} />
