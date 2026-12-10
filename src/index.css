@@ -1010,6 +1010,33 @@ a:hover .avatar-head {
   transform: none;
 }
 
+.menu-shell {
+  transition: box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (max-width: 767px), (pointer: coarse) {
+  .menu-reveal {
+    transition: none;
+  }
+
+  .menu-reveal-body {
+    transform: none;
+    transition: opacity 0.12s ease;
+  }
+
+  .menu-reveal.is-open .menu-reveal-body {
+    transition-delay: 0s;
+  }
+
+  .menu-drop {
+    transition-duration: 0.16s;
+  }
+
+  .menu-shell {
+    transition: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

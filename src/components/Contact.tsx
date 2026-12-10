@@ -61,7 +61,7 @@ export default function Contact() {
           <div className="mt-10 flex justify-center">
             <div
               ref={root}
-              className={`w-max min-w-64 overflow-hidden rounded-[1.75rem] bg-paper text-ink transition-shadow duration-500 ${
+              className={`menu-shell w-max min-w-64 overflow-hidden rounded-[1.75rem] bg-paper text-ink ${
                 open ? 'shadow-[0_18px_44px_rgba(0,0,0,0.18)]' : ''
               }`}
             >
@@ -76,7 +76,7 @@ export default function Contact() {
                 {t.contact.write}
                 <ChevronDown
                   size={16}
-                  className={`absolute right-5 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${open ? 'rotate-180' : ''}`}
+                  className={`absolute right-5 transition-transform duration-200 ease-out ${open ? 'rotate-180' : ''}`}
                 />
               </button>
               <div className={`menu-reveal ${open ? 'is-open' : ''}`}>

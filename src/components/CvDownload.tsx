@@ -102,7 +102,7 @@ export default function CvDownload({ variant = 'hero' }: { variant?: Variant }) 
       {compact ? t.cv.short : t.cv.download}
       <ChevronDown
         size={14}
-        className={`absolute text-ink/50 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${compact ? 'right-3' : 'right-5'} ${open ? 'rotate-180' : ''}`}
+        className={`absolute text-ink/50 transition-transform duration-200 ease-out ${compact ? 'right-3' : 'right-5'} ${open ? 'rotate-180' : ''}`}
       />
     </button>
   );
@@ -126,7 +126,7 @@ export default function CvDownload({ variant = 'hero' }: { variant?: Variant }) 
   return (
     <div
       ref={root}
-      className={`w-max min-w-56 self-start overflow-hidden rounded-[1.75rem] bg-paper text-ink transition-shadow duration-500 ${
+      className={`menu-shell w-max min-w-56 self-start overflow-hidden rounded-[1.75rem] bg-paper text-ink ${
         open ? 'shadow-[0_18px_44px_rgba(0,0,0,0.18)]' : ''
       }`}
     >
